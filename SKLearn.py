@@ -5,7 +5,6 @@ from Data_Cleaning import df
 X=df.drop(columns=["diagnosis"]).values
 Y=df["diagnosis"].values
 # print(X.shape,Y.shape)
-Y=Y.reshape(569,1)
 
 "60 % vs 40 %"
 X_train,X_temp,Y_train,Y_temp=train_test_split(
