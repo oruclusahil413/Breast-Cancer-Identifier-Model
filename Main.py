@@ -4,7 +4,7 @@ from SKLearn import (X_train,X_cv,X_test,
                      Y_train,Y_cv,Y_test)
 from  Cost import sigmoid,cost_function
 from Gradient import Gradient,Gradient_Descend
-from Model_Visualiation import Visualise_Cost_LP,Visualise_Learning_Rate
+from Model_Visualisation import Visualise_Cost_LP,Visualise_Learning_Rate
 
 w = np.zeros(X_train.shape[1])
 b = 0.0
