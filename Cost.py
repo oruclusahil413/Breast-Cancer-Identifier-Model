@@ -1,8 +1,7 @@
 import numpy as np
-from SKLearn import (X_train,X_cv,X_test,
-                     Y_train,Y_cv,Y_test)
 
 def sigmoid(z):
+    z = np.clip(z,-500,500 )
     expo=np.exp(-z)
 
     return 1/(1+expo)
@@ -25,7 +24,3 @@ def cost_function(w,b,X,Y):
 
     return J_wb/m
 
-w = np.zeros(X_train.shape[1])
-b = 0.0
-cost=cost_function(w,b,X_train,Y_train)
-print(cost)

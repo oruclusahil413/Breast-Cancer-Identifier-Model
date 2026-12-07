@@ -20,6 +20,9 @@ def Gradient(w,b,X,Y):
         dj_dw+=dj_dw_i
         dj_db+=dj_db_i
 
+    dj_dw=dj_dw/m
+    dj_db=dj_db/m
+
     return dj_dw,dj_db
 
 def Gradient_Descend(w,b,
@@ -27,12 +30,12 @@ def Gradient_Descend(w,b,
                      ,num_of_iterations,alpha):
 
     m=X.shape[0]
-    w=w.deepcopy()
+    w=w.copy()
     b=b
 
     J_cost=[]
 
-    for i in num_of_iterations:
+    for i in range(0,num_of_iterations):
 
         dj_dw,dj_db=Gradient(w,b,X,Y)
 
@@ -43,5 +46,6 @@ def Gradient_Descend(w,b,
 
             J_cost.append(cost_function(w,b,X,Y))
 
-alpha=0.001
-num_of_iterations=500
+    return w,b,J_cost
+
+
