@@ -6,21 +6,15 @@ def sigmoid(z):
 
     return 1/(1+expo)
 
-def cost_function(w,b,X,Y):
+def cost_function(w,b,X,Y,
+                  reg_lambda):
 
-    m=X.shape[0]
-    J_wb=0
-    for i in range(m):
-        z=np.dot(X[i],w) + b
+    m = X.shape[0]
+    z = X @ w + b
+    f_wb = np.clip(sigmoid(z), 1e-15, 1 - 1e-15)
 
-        f_wb=sigmoid(z)
-        val=1e-15
-        f_wb=np.clip(f_wb,val,1-val)
+    data_loss = (-1 / m) * np.sum(Y * np.log(f_wb) + (1 - Y) * np.log(1 - f_wb))
+    reg_cost = (reg_lambda / (2 * m)) * np.sum(w ** 2)
 
-        loss=( -Y[i] * np.log(f_wb)-
-               (1-Y[i]) * np.log(1-f_wb) )
-
-        J_wb+=loss
-
-    return J_wb/m
+    return data_loss + reg_cost
 
