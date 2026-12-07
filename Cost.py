@@ -24,3 +24,8 @@ def cost_function(w,b,X,Y):
         J_wb+=loss
 
     return J_wb/m
+
+w = np.zeros(X_train.shape[1])
+b = 0.0
+cost=cost_function(w,b,X_train,Y_train)
+print(cost)
