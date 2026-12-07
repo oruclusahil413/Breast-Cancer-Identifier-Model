@@ -34,6 +34,7 @@ def Gradient_Descend(w,b,
     b=b
 
     J_cost=[]
+    Num=[]
 
     for i in range(0,num_of_iterations):
 
@@ -42,10 +43,11 @@ def Gradient_Descend(w,b,
         w=w - alpha * dj_dw
         b=b - alpha * dj_db
 
-        if i % 100==0:
+        if i % 10==0:
 
+            Num.append(i)
             J_cost.append(cost_function(w,b,X,Y))
 
-    return w,b,J_cost
+    return w,b,J_cost,Num
 
 

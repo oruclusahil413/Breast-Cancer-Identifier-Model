@@ -19,8 +19,8 @@ X_cv,X_test,Y_cv,Y_test=train_test_split(
 )
 "Standartizing X_train and X_test/X_cv according to train"
 
-Mean=np.mean(X_train)
-Std=np.std(X_train)
+Mean=np.mean(X_train,axis=0)
+Std=np.std(X_train,axis=0)
 
 X_train=(X_train-Mean)/Std
 X_test=(X_test-Mean)/Std
