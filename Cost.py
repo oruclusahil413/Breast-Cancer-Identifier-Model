@@ -16,5 +16,6 @@ def cost_function(w,b,X,Y,
     data_loss = (-1 / m) * np.sum(Y * np.log(f_wb) + (1 - Y) * np.log(1 - f_wb))
     reg_cost = (reg_lambda / (2 * m)) * np.sum(w ** 2)
 
-    return data_loss + reg_cost
+    sum=data_loss + reg_cost
+    return sum
 

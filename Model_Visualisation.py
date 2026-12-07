@@ -21,7 +21,7 @@ def Visualise_Cost_LP(J_cost, Num):
     plt.show()
 
 
-def Visualise_Learning_Rate(X, Y, num_of_iterations):
+def Visualise_Learning_Rate(X, Y, num_of_iterations,reg_lambda):
     learning_rates = [0.0005, 0.001, 0.002, 0.003, 0.005, 0.01, 0.02, 0.05, 0.1]
 
     fig, axes = plt.subplots(3, 3, figsize=(21, 15))
@@ -32,7 +32,7 @@ def Visualise_Learning_Rate(X, Y, num_of_iterations):
         b_init = 0.0
 
         _, _, J_cost, Num = Gradient_Descend(
-            w_init, b_init, X, Y, num_of_iterations, lr
+            w_init, b_init, X, Y, num_of_iterations, lr,reg_lambda
         )
 
         sns.lineplot(
