@@ -19,3 +19,16 @@ def cost_function(w,b,X,Y,
     sum=data_loss + reg_cost
     return sum
 
+def Prediction(w,b,X,threshold=0.5):
+
+    z=np.dot(X,w) + b
+    z=np.clip(z,-500,500)
+
+    f_wb=sigmoid(z)
+    f_wb=np.clip(f_wb,1e-15,1 - 1e-15)
+
+    return f_wb
+    # if f_wb>threshold:
+    #     return 1
+    # else:
+    #     return 0

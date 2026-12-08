@@ -1,6 +1,7 @@
 from sklearn.model_selection import train_test_split
 from Data_Cleaning import df
 import numpy as np
+import pandas as pd
 "TEST TRAIN SPLIT"
 
 X=df.drop(columns=["diagnosis"]).values
@@ -25,4 +26,21 @@ Std=np.std(X_train,axis=0)
 X_train=(X_train-Mean)/Std
 X_test=(X_test-Mean)/Std
 X_cv=(X_cv-Mean)/Std
-# X_train,X_cv,X_test
+
+def SaveDividedCsv(X_train, Y_train, X_cv, Y_cv, X_test, Y_test):
+    datasets = [
+        ("train.csv", X_train, Y_train),
+        ("cv.csv", X_cv, Y_cv),
+        ("test.csv", X_test, Y_test)
+    ]
+
+    columns = df.drop(columns=["diagnosis"]).columns
+
+    for filename, X_data, Y_data in datasets:
+
+        split_df = pd.DataFrame(X_data, columns=columns)
+        split_df["diagnosis"] = Y_data
+        split_df.to_csv(filename, index=False)
+
+
+SaveDividedCsv(X_train, Y_train, X_cv, Y_cv, X_test, Y_test)
