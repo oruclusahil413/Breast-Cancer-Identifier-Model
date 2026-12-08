@@ -67,9 +67,11 @@ print(f"b  :  {b}")
 # 4.
 "===== PREDICTIONS AND ACCURACY OF THE MODEL ======="
 threshold = 0.5
-train_preds = Prediction(w, b, X_train, threshold)
-cv_preds = Prediction(w, b, X_cv, threshold)
-test_preds = Prediction(w, b, X_test, threshold)
+train_preds,f = Prediction(w, b, X_train, threshold)
+cv_preds,f_c = Prediction(w, b, X_cv, threshold)
+test_preds,f_t = Prediction(w, b, X_test, threshold)
+
+print(f)
 
 train_acc = Accuracy(Y_train, train_preds)
 cv_acc = Accuracy(Y_cv, cv_preds)

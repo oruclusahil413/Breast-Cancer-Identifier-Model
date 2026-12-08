@@ -29,7 +29,7 @@ def Prediction(w,b,X,threshold=0.5):
 
     predictions = (f_wb >= threshold).astype(int)
 
-    return predictions
+    return predictions,np.round(f_wb,2)
 
 def Accuracy(Y, predictions):
 
