@@ -1,3 +1,12 @@
+"-----------------------------------------------------------------------------"
+import json
+from pathlib import Path
+import joblib
+from Data_Cleaning import df
+from SKLearn import Mean, Std
+from Model_Wrapper import CustomScaler, CustomLogisticRegression
+"-----------------------------------------------------------------------------"
+
 import numpy as np
 from SKLearn import (
     X_train,
@@ -71,3 +80,26 @@ print(f"Test Accuracy  : {test_acc:.2f}%")
 
 Visualise_Cost_LP(J_cost, Num)
 
+
+
+"-----------------------------------------------------------------------------"
+# Create artifacts directory
+artifacts_dir = Path(__file__).parent / "artifacts"
+artifacts_dir.mkdir(exist_ok=True)
+
+# Get exact feature names in order
+feature_names = list(df.drop(columns=["diagnosis"]).columns)
+
+# Wrap and save Scaler and Model
+scaler_wrapper = CustomScaler(Mean, Std, feature_names)
+model_wrapper = CustomLogisticRegression(w, b, threshold=threshold)
+
+joblib.dump(scaler_wrapper, artifacts_dir / "scaler.joblib")
+joblib.dump(model_wrapper, artifacts_dir / "logistic_regression.joblib")
+
+# Save test accuracy metric
+metrics_data = {"test_accuracy": round(float(test_acc / 100.0), 4)}
+(artifacts_dir / "metrics.json").write_text(json.dumps(metrics_data, indent=2))
+
+print("Artifacts successfully saved for Streamlit dashboard")
+"-----------------------------------------------------------------------------"
