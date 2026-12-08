@@ -27,8 +27,16 @@ def Prediction(w,b,X,threshold=0.5):
     f_wb=sigmoid(z)
     f_wb=np.clip(f_wb,1e-15,1 - 1e-15)
 
-    return f_wb
-    # if f_wb>threshold:
-    #     return 1
-    # else:
-    #     return 0
+    predictions = (f_wb >= threshold).astype(int)
+
+    return predictions
+
+def Accuracy(Y, predictions):
+
+    truth = 0
+    for i in range(len(Y)):
+
+        if Y[i] == predictions[i]:
+            truth += 1
+
+    return truth / len(Y) * 100
