@@ -1,11 +1,3 @@
-"-----------------------------------------------------------------------------"
-import json
-from pathlib import Path
-import joblib
-from Data_Cleaning import df
-from SKLearn import Mean, Std
-from Model_Wrapper import CustomScaler, CustomLogisticRegression
-"-----------------------------------------------------------------------------"
 
 import numpy as np
 from SKLearn import (
@@ -17,16 +9,23 @@ from SKLearn import (
     Y_test,
     SaveDividedCsv,
 )
-from Cost import sigmoid, cost_function, Prediction, Accuracy
+from Model_Visualisation import (
+    Visualise_Cost_LP,
+    Visualise_Learning_Rate)
+
+from Cost import (sigmoid, cost_function,
+                  Prediction, Accuracy)
 from Gradient import Gradient, Gradient_Descend
-from Model_Visualisation import Visualise_Cost_LP, Visualise_Learning_Rate
 from Reg_Lambda_Threshold import ChooseLambda
+from Comparison_Visualisation import PairComparisoVisualisation,LambdaVisualisation
 
 SaveDividedCsv(X_train, Y_train, X_cv, Y_cv, X_test, Y_test)
 
 num_of_iterations = 1000
 
-
+"===== DATA VISUALISATION ======="
+Data=PairComparisoVisualisation()
+# print(Data)
 # 1.
 "===== FINDING OPTIMAL ALPHA LEARNING RATE ====="
 
@@ -39,9 +38,12 @@ print("------------------------------------------------------------")
 
 # 2.
 " ==== FINDING OPTIMAL REGULATION-LAMBDA ======"
-reg_lambda, best_cv_cost = ChooseLambda(
+reg_lambda, best_cv_cost,J,Number,coarse_lambdas= ChooseLambda(
     X_train, Y_train, X_cv, Y_cv, num_of_iterations, best_alpha
 )
+LambdaVisualisation=LambdaVisualisation(J,Number,coarse_lambdas)
+print(LambdaVisualisation)
+# print(J)
 
 print(f"Best Lambda: {reg_lambda} | CV Cost: {best_cv_cost}")
 print("------------------------------------------------------------")
@@ -78,28 +80,4 @@ print(f"Train Accuracy : {train_acc:.2f}%")
 print(f"CV Accuracy    : {cv_acc:.2f}%")
 print(f"Test Accuracy  : {test_acc:.2f}%")
 
-Visualise_Cost_LP(J_cost, Num)
-
-
-
-"-----------------------------------------------------------------------------"
-# Create artifacts directory
-artifacts_dir = Path(__file__).parent / "artifacts"
-artifacts_dir.mkdir(exist_ok=True)
-
-# Get exact feature names in order
-feature_names = list(df.drop(columns=["diagnosis"]).columns)
-
-# Wrap and save Scaler and Model
-scaler_wrapper = CustomScaler(Mean, Std, feature_names)
-model_wrapper = CustomLogisticRegression(w, b, threshold=threshold)
-
-joblib.dump(scaler_wrapper, artifacts_dir / "scaler.joblib")
-joblib.dump(model_wrapper, artifacts_dir / "logistic_regression.joblib")
-
-# Save test accuracy metric
-metrics_data = {"test_accuracy": round(float(test_acc / 100.0), 4)}
-(artifacts_dir / "metrics.json").write_text(json.dumps(metrics_data, indent=2))
-
-print("Artifacts successfully saved for Streamlit dashboard")
-"-----------------------------------------------------------------------------"
+# Visualise_Cost_LP(J_cost, Num)
