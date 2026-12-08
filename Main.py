@@ -8,10 +8,11 @@ from Gradient import Gradient,Gradient_Descend
 
 
 from Model_Visualisation import Visualise_Cost_LP,Visualise_Learning_Rate
+from Reg_Lambda_Threshold import ChooseLambda
 
 SaveDividedCsv(X_train,Y_train,X_cv,Y_cv,X_test,Y_test)
 
-reg_lambda=5
+reg_lambda,_=
 w = np.zeros(X_train.shape[1])
 b = 0.0
 cost=cost_function(w,b,X_train,Y_train,reg_lambda)

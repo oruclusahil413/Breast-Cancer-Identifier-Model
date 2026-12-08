@@ -3,7 +3,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from Gradient import Gradient_Descend
 
-
 def Visualise_Cost_LP(J_cost, Num):
     plt.figure(figsize=(8, 5))
     sns.lineplot(
