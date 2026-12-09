@@ -1,3 +1,5 @@
+from API_connect import save_model_state
+"-------------------------------------------------------------------"
 
 import numpy as np
 from SKLearn import (
@@ -18,6 +20,9 @@ from Cost import (sigmoid, cost_function,
 from Gradient import Gradient, Gradient_Descend
 from Reg_Lambda_Threshold import ChooseLambda
 from Comparison_Visualisation import PairComparisoVisualisation,LambdaVisualisation
+from F1_Precision_Recall import Threshold_values
+from API_connect import predict_one
+
 
 SaveDividedCsv(X_train, Y_train, X_cv, Y_cv, X_test, Y_test)
 
@@ -65,13 +70,19 @@ print(f"b  :  {b}")
 
 
 # 4.
-"===== PREDICTIONS AND ACCURACY OF THE MODEL ======="
-threshold = 0.5
-train_preds,f = Prediction(w, b, X_train, threshold)
-cv_preds,f_c = Prediction(w, b, X_cv, threshold)
-test_preds,f_t = Prediction(w, b, X_test, threshold)
+# 4.
+"===== THRESHOLD TUNING & FINAL EVALUATION ======="
+_, f_train = Prediction(w, b, X_train, 0.5)
+_, f_cv = Prediction(w, b, X_cv, 0.5)
+_, f_test = Prediction(w, b, X_test, 0.5)
 
-print(f)
+best_threshold, Precision, Recall, F1 = Threshold_values(f_cv, Y_cv)
+print(f"Best Threshold : {best_threshold}")
+print(f"CV Precision   : {Precision}% | CV Recall: {Recall}% | CV F1: {F1}%")
+
+train_preds, _ = Prediction(w, b, X_train, best_threshold)
+cv_preds, _ = Prediction(w, b, X_cv, best_threshold)
+test_preds, _ = Prediction(w, b, X_test, best_threshold)
 
 train_acc = Accuracy(Y_train, train_preds)
 cv_acc = Accuracy(Y_cv, cv_preds)
@@ -81,5 +92,22 @@ print("------------------------------------------------------------")
 print(f"Train Accuracy : {train_acc:.2f}%")
 print(f"CV Accuracy    : {cv_acc:.2f}%")
 print(f"Test Accuracy  : {test_acc:.2f}%")
-
 # Visualise_Cost_LP(J_cost, Num)
+
+model_metrics = {
+    "accuracy": round(test_acc, 2),
+    "precision": Precision,
+    "recall": Recall,
+    "f1_score": F1,
+}
+
+model_metrics = {
+    "accuracy": round(test_acc, 2),
+    "precision": Precision,
+    "recall": Recall,
+    "f1_score": F1,
+}
+
+save_model_state(w, b, best_threshold, model_metrics)
+print("Model parameters saved to model_state.json")
+

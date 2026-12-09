@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Predictor — AI Diagnostic Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Top Header Bar -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 3"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-title">Breast Cancer Predictor</span>
+                    <span class="brand-sub">AI Diagnostic Dashboard</span>
+                </div>
+            </div>
+            <div class="topbar-meta">
+                <span class="meta-pill" id="patientIdPill">Patient ID: BC-82419</span>
+                <span class="status-text" id="apiStatus">Model Status: <strong class="online">Active</strong> | Connected to API</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="workspace">
+            <!-- Left Sidebar: 30 Sliders -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Nuclear Size Quantification</h2>
+                </div>
+                <div class="sliders-scroll" id="slidersContainer"></div>
+                <div class="sidebar-footer">
+                    <button type="button" id="resetBtn" class="btn-outline">Reset to Baseline</button>
+                    <button type="button" id="randomBtn" class="btn-outline">Random Sample</button>
+                </div>
+            </aside>
+
+            <!-- Right Main Content -->
+            <main class="main-panel">
+                <div class="hero-row">
+                    <div class="hero-text">
+                        <h1>Breast Cancer Predictor</h1>
+                        <p>
+                            This application combines cell nuclei measurement with machine learning techniques to predict breast cancer likelihood accurately. It provides tools for precise cell nuclei analysis, contributing to improved breast cancer prediction and diagnosis. Update measurements via sliders or load a real dataset sample.
+                        </p>
+                    </div>
+
+                    <!-- Prediction Result Card -->
+                    <div class="prediction-card" id="predictionCard">
+                        <div class="pred-header" id="predHeader">
+                            <span class="pred-icon" id="predIcon">▲</span>
+                            <span id="predTitle">Prediction: Ready</span>
+                        </div>
+                        <div class="pred-prob-row">
+                            <span class="pred-prob-val" id="predProb">--%</span>
+                            <span class="pred-prob-label">Probability</span>
+                            <span class="pred-threshold" id="predThreshold">Threshold: 0.515</span>
+                        </div>
+                        <div class="prob-bar-track">
+                            <div class="prob-bar-fill" id="probBarFill" style="width: 0%;"></div>
+                        </div>
+                        <div class="pred-metrics" id="predMetrics">
+                            Accuracy: --% · Precision: --% · Recall: --% · F1: --%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Radar Chart Panel -->
+                <div class="chart-panel">
+                    <div class="chart-wrapper">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="chart-legend-custom">
+                        <div class="legend-item">
+                            <span class="legend-swatch mean"></span>
+                            <span>Mean Value</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-swatch se"></span>
+                            <span>Standard Error</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-swatch worst"></span>
+                            <span>Worst Value</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Action & Summary Strip -->
+                <div class="bottom-bar">
+                    <button type="button" id="predictBtn" class="btn-run">
+                        <span>▷</span> Run Predict Analysis
+                    </button>
+                    <div class="kpi-cards">
+                        <div class="kpi-card">
+                            <span class="kpi-label">Computed Risk Index</span>
+                            <strong class="kpi-val" id="kpiRisk">--</strong>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Cell Feature Uniformity</span>
+                            <strong class="kpi-val" id="kpiUniformity">--</strong>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Deviation Index</span>
+                            <strong class="kpi-val" id="kpiDeviation">--</strong>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
